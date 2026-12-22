@@ -4,11 +4,11 @@ Updated monthly, after the Bureau of Transportation Statistics refreshes its tab
 
 ## What stands out
 
-- **Car sales are the lowest on record.** About 2.7 million were sold in 2025, less than a quarter of the 11.4 million sold in 1986, the peak year.
+- **Car sales are the lowest since at least 1967.** About 2.7 million were sold in 2025, less than a quarter of the 11.4 million sold in 1986, the peak year.
 - **Trucks passed cars in 2001.** Cars came back in front in 2008, 2009 and 2012, but light trucks have led every year since 2013. The last month when cars outsold them was March 2013.
 - **2016 is still the record year.** About 17.5 million cars and light trucks were sold that year, just ahead of 2015 and 2000.
-- **Two deep slumps.** Sales dropped to 10.4 million in 2009, the fewest since 1982. In April 2020, as the pandemic closed showrooms, the yearly pace fell to 8.6 million, the lowest since 1970.
-- **The best month was October 2001**, when sales ran at a yearly pace of 21.7 million, as carmakers offered interest-free loans.
+- **Two deep slumps this century.** Sales dropped to 10.4 million in 2009, the fewest since 1982. In April 2020, as the pandemic closed showrooms, the yearly pace fell to 8.6 million, the lowest since 1970.
+- **The fastest pace was in October 2001**, when sales ran at 21.7 million a year, as carmakers offered interest-free loans.
 
 ## Data
 
@@ -36,7 +36,7 @@ The monthly sales added up, one row for each full year since 1967, with the ligh
 
 Source: estimates by the US Bureau of Economic Analysis, published by the US Bureau of Transportation Statistics in [Monthly Transportation Statistics](https://data.bts.gov/Research-and-Statistics/Monthly-Transportation-Statistics/crem-w557), retrieved 22 December 2026. The columns as downloaded are in [`archive/`](https://github.com/datasets/us-vehicle-sales/tree/main/archive).
 
-Licence: US public domain. The Bureau of Transportation Statistics labels the table "Public Domain U.S. Government" and links to [the US government works page](https://www.usa.gov/government-works). The Bureau of Economic Analysis says: "Unless stated otherwise, the information posted on this website may be used or reproduced without specific permission" ([copyright answer](https://www.bea.gov/help/faq/147)), and asks to be cited. Totals and shares were calculated by DataHub; neither agency endorses this copy.
+Licence: US public domain. The Bureau of Transportation Statistics labels the table "Public Domain U.S. Government" and links to [the US government works page](https://www.usa.gov/government-copyright). The Bureau of Economic Analysis says: "Unless stated otherwise, the information posted on this website may be used or reproduced without specific permission" ([copyright answer](https://www.bea.gov/help/faq/147)), and asks to be cited. Totals and shares were calculated by DataHub; neither agency endorses this copy.
 
 ## Upkeep
 

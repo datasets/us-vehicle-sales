@@ -17,7 +17,7 @@
     {
       "name": "US-PD",
       "title": "US Public Domain",
-      "path": "https://www.usa.gov/government-works"
+      "path": "https://www.usa.gov/government-copyright"
     }
   ],
   "sources": [
@@ -209,8 +209,8 @@
   "views": [
     {
       "name": "cars-vs-light-trucks",
-      "title": "Five in six new vehicles sold in America are now SUVs, pickups or vans",
-      "description": "New cars and light trucks sold in the US each year, millions. Light trucks, which include SUVs and crossovers, were one in eight sales in 1967. They passed cars in 2001 and have led every year since 2013. Car sales fell from 11.4 million in 1986 to 2.7 million in 2025, the fewest on record.",
+      "title": "Five in six new cars and light trucks sold in America are now SUVs, pickups or vans",
+      "description": "New cars and light trucks sold in the US each year, millions. Light trucks, which include SUVs and crossovers, were one in eight sales in 1967. They passed cars in 2001 and have led every year since 2013. Car sales fell from 11.4 million in 1986 to 2.7 million in 2025, the fewest since the figures start in 1967.",
       "resources": [
         "annual"
       ],
@@ -340,7 +340,7 @@
     },
     {
       "name": "monthly-pace",
-      "title": "April 2020 was the slowest month for US vehicle sales since 1970",
+      "title": "US vehicle sales ran at their slowest pace since 1970 in April 2020",
       "description": "New cars and light trucks sold each month, seasonally adjusted and shown as a yearly pace, in millions. Sales ran at 8.6 million a year in April 2020, the lowest since December 1970. The high is October 2001, at 21.7 million. In October 2026 the pace was 15.5 million, close to its level a year before.",
       "resources": [
         "monthly"
