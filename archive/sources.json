@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-12-22",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "vehicle-sales.csv",
+      "url": "https://data.bts.gov/resource/crem-w557.csv?%24select=date%2Cauto_sales%2Clight_truck_sales%2Cheavy_truck_sales%2Cauto_sales_saar_millions%2Clight_truck_sales_saar_millions%2Cheavy_truck_sales_saar_millions&%24where=auto_sales+is+not+null+or+light_truck_sales+is+not+null+or+heavy_truck_sales+is+not+null+or+auto_sales_saar_millions+is+not+null+or+light_truck_sales_saar_millions+is+not+null+or+heavy_truck_sales_saar_millions+is+not+null&%24order=date&%24limit=5000",
+      "bytes": 68523,
+      "sha256": "322bbd2e8d52c5264205e49af1671c683e5a624b23b116b735a4de78e18fbe23"
+    }
+  ]
+}

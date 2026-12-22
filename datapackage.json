@@ -1,0 +1,470 @@
+{
+  "name": "us-vehicle-sales",
+  "title": "US Car and Truck Sales by Month",
+  "description": "New cars, light trucks and heavy trucks sold in the United States, monthly since 1967. Five in six new cars and light trucks sold in 2025 were SUVs, pickups or vans, up from one in eight in 1967.",
+  "keywords": [
+    "us car sales",
+    "us vehicle sales",
+    "car sales by month",
+    "light truck sales",
+    "suv sales share",
+    "new vehicle sales data",
+    "saar car sales",
+    "heavy truck sales",
+    "us auto sales by year"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US Public Domain",
+      "path": "https://www.usa.gov/government-works"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Bureau of Transportation Statistics, Monthly Transportation Statistics",
+      "path": "https://data.bts.gov/Research-and-Statistics/Monthly-Transportation-Statistics/crem-w557"
+    },
+    {
+      "title": "US Bureau of Economic Analysis, motor vehicle unit sales (original estimates)",
+      "path": "https://www.bea.gov/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 150,
+    "gate": {
+      "minRows": 718,
+      "key": "month",
+      "maxKeyLoss": 0,
+      "dateField": "month",
+      "resources": {
+        "data/annual.csv": {
+          "minRows": 59,
+          "key": "year",
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/monthly.csv",
+      "name": "monthly",
+      "title": "New vehicles sold, one row per month",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "cars",
+            "type": "integer",
+            "description": "New passenger cars sold, number of vehicles, not seasonally adjusted.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "light_trucks",
+            "type": "integer",
+            "description": "New light trucks sold (SUVs, crossovers, pickups and vans up to 14,000 pounds), number of vehicles, not seasonally adjusted.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cars_and_light_trucks",
+            "type": "integer",
+            "description": "Cars plus light trucks, number of vehicles, not seasonally adjusted.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "light_truck_share",
+            "type": "number",
+            "description": "Light trucks as a share of cars and light trucks sold, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "heavy_trucks",
+            "type": "integer",
+            "description": "New heavy trucks sold (over 14,000 pounds), number of vehicles, not seasonally adjusted.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cars_annual_rate",
+            "type": "integer",
+            "description": "Cars, seasonally adjusted annual rate: vehicles that would be sold in a year at this month's pace.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "light_trucks_annual_rate",
+            "type": "integer",
+            "description": "Light trucks, seasonally adjusted annual rate: vehicles that would be sold in a year at this month's pace.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cars_and_light_trucks_annual_rate",
+            "type": "integer",
+            "description": "Cars plus light trucks, seasonally adjusted annual rate: vehicles that would be sold in a year at this month's pace.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heavy_trucks_annual_rate",
+            "type": "integer",
+            "description": "Heavy trucks, seasonally adjusted annual rate: vehicles that would be sold in a year at this month's pace.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/annual.csv",
+      "name": "annual",
+      "title": "New vehicles sold, one row per full year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year; only years with all 12 months."
+          },
+          {
+            "name": "cars",
+            "type": "integer",
+            "description": "New passenger cars sold, number of vehicles, not seasonally adjusted.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "light_trucks",
+            "type": "integer",
+            "description": "New light trucks sold (SUVs, crossovers, pickups and vans up to 14,000 pounds), number of vehicles, not seasonally adjusted.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cars_and_light_trucks",
+            "type": "integer",
+            "description": "Cars plus light trucks, number of vehicles, not seasonally adjusted.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "light_truck_share",
+            "type": "number",
+            "description": "Light trucks as a share of cars and light trucks sold, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "heavy_trucks",
+            "type": "integer",
+            "description": "New heavy trucks sold (over 14,000 pounds), number of vehicles, not seasonally adjusted.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "cars-vs-light-trucks",
+      "title": "Five in six new vehicles sold in America are now SUVs, pickups or vans",
+      "description": "New cars and light trucks sold in the US each year, millions. Light trucks, which include SUVs and crossovers, were one in eight sales in 1967. They passed cars in 2001 and have led every year since 2013. Car sales fell from 11.4 million in 1986 to 2.7 million in 2025, the fewest on record.",
+      "resources": [
+        "annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.cars) / 1e6",
+            "as": "Cars"
+          },
+          {
+            "calculate": "toNumber(datum.light_trucks) / 1e6",
+            "as": "SUVs, pickups and vans"
+          },
+          {
+            "fold": [
+              "Cars",
+              "SUVs, pickups and vans"
+            ],
+            "as": [
+              "kind",
+              "v"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Vehicles sold a year (millions)",
+            "axis": {
+              "tickCount": 7
+            },
+            "scale": {
+              "zero": true
+            }
+          },
+          "color": {
+            "field": "kind",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "SUVs, pickups and vans",
+                "Cars"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 60,
+              "opacity": 0
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "kind",
+                  "title": "Type"
+                },
+                {
+                  "field": "v",
+                  "title": "Sold (millions)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "(datum.kind === 'Cars' && datum.yr === 1986) || (datum.kind !== 'Cars' && datum.yr === 2017)"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -16,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "kind"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly-pace",
+      "title": "April 2020 was the slowest month for US vehicle sales since 1970",
+      "description": "New cars and light trucks sold each month, seasonally adjusted and shown as a yearly pace, in millions. Sales ran at 8.6 million a year in April 2020, the lowest since December 1970. The high is October 2001, at 21.7 million. In October 2026 the pace was 15.5 million, close to its level a year before.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.month) || isNumber(datum.month) ? toDate(datum.month) : toDate(slice(datum.month, 0, 7) + '-01')",
+            "as": "t"
+          },
+          {
+            "calculate": "toNumber(datum.cars_and_light_trucks_annual_rate) / 1e6",
+            "as": "v"
+          },
+          {
+            "calculate": "utcFormat(datum.t, '%B %Y')",
+            "as": "mon"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "t",
+            "type": "temporal",
+            "title": null,
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "format": "%Y",
+              "tickCount": 8,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Vehicles, yearly pace (millions)",
+            "axis": {
+              "tickCount": 5
+            },
+            "scale": {
+              "zero": true
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 1.5
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 50,
+              "opacity": 0
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "mon",
+                  "title": "Month"
+                },
+                {
+                  "field": "v",
+                  "title": "Yearly pace (millions)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "utcyear(datum.t) * 100 + utcmonth(datum.t) + 1",
+                "as": "ym"
+              },
+              {
+                "filter": "datum.ym === 202004 || datum.ym === 200110"
+              },
+              {
+                "calculate": "datum.ym === 202004 ? 'April 2020: 8.6 million' : 'October 2001: 21.7 million'",
+                "as": "lab"
+              },
+              {
+                "calculate": "datum.ym === 202004 ? datum.v - 1.1 : datum.v + 1",
+                "as": "ly"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 60,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "fontSize": 12,
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "y": {
+                    "field": "ly",
+                    "type": "quantitative"
+                  },
+                  "text": {
+                    "field": "lab"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
